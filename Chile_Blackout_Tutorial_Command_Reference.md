@@ -53,7 +53,7 @@ Every value we type in the video, in the order we build. Pause the video and cop
 | System under Test | Default voltage 220 kV, 50 Hz. Tip: set this first and you type less. In the video we set it at the end. |
 | South system (source) | 220 kV, SIR 0.33, phase angle 0°, fed line Circuit 1. |
 | North system (source) | 220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event), fed line Circuit 1. |
-| Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and transformers, then Home, Duplicate elements. |
+| Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and its current and voltage transformers, then Home, Duplicate elements. The copies keep their names. That is fine for this tutorial. |
 | Relay A (circuit 1, Nueva Pan de Azúcar end) | CT A 800/1 A. VT A 220 kV/100 V (the 220 kV follows the bus). No injection in this tutorial. |
 | CT B and VT B (circuit 1, Punta Colorada end) | CT B 800/1 A. VT B already reads 220 kV/100 V. |
 | Autotransformers (2) | Names AT South and AT North. Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus. |
@@ -76,6 +76,8 @@ Test Manager, Add test case, name it **25 Feb Sequence**. End time: **6000 ms**.
 | 2070 ms | South system | Frequency ramp event | 50 to 47.5 Hz over 3000 ms |
 | 2070 ms | North system | Frequency ramp event | 50 to 51 Hz over 3000 ms (illustrative) |
 | 5100 ms | Infeed A (the South system breaker) | Breaker event | Trip |
+
+The copies on circuit 2 keep the names CB A and CB B. Trip all four.
 
 RelaySimTest calculates the signals as you add each event, with no test set connected. Do not press Execute: that button injects through a CMC. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.
 

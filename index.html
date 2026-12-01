@@ -249,7 +249,7 @@ blockquote.see strong:first-child{color:#166534}
 </tr>
 <tr>
 <td>Circuit 1 and Circuit 2</td>
-<td>220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and transformers, then Home, Duplicate elements.</td>
+<td>220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and its current and voltage transformers, then Home, Duplicate elements. The copies keep their names. That is fine for this tutorial.</td>
 </tr>
 <tr>
 <td>Relay A (circuit 1, Nueva Pan de Azúcar end)</td>
@@ -336,6 +336,7 @@ blockquote.see strong:first-child{color:#166534}
 </tr>
 </tbody>
 </table>
+<p>The copies on circuit 2 keep the names CB A and CB B. Trip all four.</p>
 <p>RelaySimTest calculates the signals as you add each event, with no test set connected. Do not press Execute: that button injects through a CMC. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.</p>
 <p>Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s to the split; 5100 ms is 500 ms plus the measured 4.6 s for the south to reach 47.5 Hz. The main video explains each moment.</p>
 <h3 id="p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</h3>
