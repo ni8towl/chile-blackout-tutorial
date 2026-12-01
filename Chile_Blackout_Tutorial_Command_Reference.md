@@ -55,8 +55,8 @@ Every value we type in the video, in the order we build. Pause the video and cop
 | North system (source) | 220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event), fed line Circuit 1. |
 | Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and transformers, then Home, Duplicate elements. |
 | Relay A (circuit 1, Nueva Pan de Azúcar end) | CT A 800/1 A. VT A 220 kV/100 V (the 220 kV follows the bus). No injection in this tutorial. |
-| CT B (circuit 1, Punta Colorada end) | 800/1 A. |
-| Autotransformers (2) | Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus. |
+| CT B and VT B (circuit 1, Punta Colorada end) | CT B 800/1 A. VT B already reads 220 kV/100 V. |
+| Autotransformers (2) | Names AT South and AT North. Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus. |
 | 500 kV line | Name 500kV corridor. 200 km. R1 0.02, X1 0.32, R0 0.25, X0 1.00 Ω/km. |
 | Corridor breakers (4) | Circuit breaker, initial state closed. They trip in the test case at 0.5 s. |
 | North solar (inverter) | Home, Source, Inverter, at Punta Colorada. It arrives as "Grid-following inverter 1": name it North solar. Rated voltage 220 kV, rated power 500 MVA, active power 80 %, reactive power 0 %, current limit 1.2 p.u., negative sequence off, fault ride through k1 2.0 (the default). |
