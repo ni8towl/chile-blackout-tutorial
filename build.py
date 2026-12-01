@@ -43,6 +43,7 @@ def main() -> None:
         },
     )
     body = md.convert(raw)
+    body = body.replace('<blockquote>\n<p><strong>You should see', '<blockquote class="see">\n<p><strong>You should see')
 
     # Collect headings (h1/h2/h3, in document order) for the sidebar.
     heads = re.findall(r'<h([123]) id="([^"]+)">(.*?)</h\1>', body, flags=re.S)
@@ -155,19 +156,23 @@ a:hover{{text-decoration:underline}}
 code{{font-family:var(--mono);font-size:.86em}}
 :not(pre)>code{{background:#1b2236;color:#cfe9f2;padding:.12em .4em;
   border-radius:4px;border:1px solid var(--border)}}
-pre{{position:relative;background:var(--panel-2);border:1px solid var(--border);
-  border-radius:10px;margin:18px 0;padding:16px 16px 16px;overflow:auto}}
-pre code{{font-size:13.5px;line-height:1.6;color:#d6e2f0;background:none;
+pre{{position:relative;background:#02040A;border:1px solid #2A3A58;
+  border-radius:10px;margin:22px 0 18px;padding:46px 18px 16px 18px;overflow:auto;
+  box-shadow:0 6px 24px rgba(0,0,0,.45)}}
+pre code{{font-size:15.5px;line-height:1.6;color:#F1F5F9;background:none;
   border:0;padding:0;display:block;white-space:pre}}
-pre .lang-chip{{position:absolute;top:0;left:14px;transform:translateY(-50%);
-  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.5px;
-  text-transform:uppercase;color:var(--muted);background:var(--bg);
+pre.lang-bash code::before,pre.lang-powershell code::before{{content:"$ ";color:#4ADE80;font-weight:700}}
+pre.lang-powershell code::before{{content:"> ";color:#60A5FA}}
+pre .lang-chip{{position:absolute;top:9px;left:14px;
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.3px;
+  color:#E2E8F0;background:#1E293B;
   padding:1px 8px;border:1px solid var(--border);border-radius:20px}}
-pre.lang-powershell{{border-left:3px solid #2563eb}}
-pre.lang-bash{{border-left:3px solid #16a34a}}
+pre.lang-powershell{{border-left:5px solid #3B82F6}}
+pre.lang-bash{{border-left:5px solid #22C55E}}
+pre.lang-python{{border-left:5px solid #F59E0B}}
 
 /* ---- copy button ---- */
-.copy-btn{{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;
+.copy-btn{{position:absolute;top:7px;right:8px;display:inline-flex;align-items:center;
   gap:6px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;
   color:var(--accent);background:var(--panel);border:1px solid var(--border);
   border-radius:7px;padding:5px 10px;opacity:.85;transition:opacity .12s,background .12s,color .12s}}
@@ -193,6 +198,8 @@ pre:hover .copy-btn,.copy-btn:focus-visible{{opacity:1}}
 .stagemap span.end{{border-left-color:#E4572E}}
 .stagemap i{{color:var(--accent);font-style:normal;font-weight:700}}
 .content img{{max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin:10px 0;background:#fff}}
+blockquote.see{{background:rgba(34,197,94,.08)!important;border-left-color:#22C55E!important}}
+blockquote.see strong:first-child{{color:#86EFAC}}
 .content blockquote{{margin:18px 0;padding:12px 18px;background:var(--panel);
   border:1px solid var(--border);border-left:4px solid var(--accent);
   border-radius:8px;color:var(--text)}}
@@ -259,7 +266,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{{opacity:1}}
 (function(){{
   var COPY_SVG='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
   var CHECK_SVG='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
-  var LANG={{powershell:'PowerShell',bash:'bash',text:'output'}};
+  var LANG={{powershell:'Type in PowerShell (as administrator)',bash:'Type in the Ubuntu window',python:'Line in the helper file',text:'output'}};
 
   document.querySelectorAll('main pre').forEach(function(pre){{
     var code=pre.querySelector('code');

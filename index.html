@@ -84,19 +84,23 @@ a:hover{text-decoration:underline}
 code{font-family:var(--mono);font-size:.86em}
 :not(pre)>code{background:#1b2236;color:#cfe9f2;padding:.12em .4em;
   border-radius:4px;border:1px solid var(--border)}
-pre{position:relative;background:var(--panel-2);border:1px solid var(--border);
-  border-radius:10px;margin:18px 0;padding:16px 16px 16px;overflow:auto}
-pre code{font-size:13.5px;line-height:1.6;color:#d6e2f0;background:none;
+pre{position:relative;background:#02040A;border:1px solid #2A3A58;
+  border-radius:10px;margin:22px 0 18px;padding:46px 18px 16px 18px;overflow:auto;
+  box-shadow:0 6px 24px rgba(0,0,0,.45)}
+pre code{font-size:15.5px;line-height:1.6;color:#F1F5F9;background:none;
   border:0;padding:0;display:block;white-space:pre}
-pre .lang-chip{position:absolute;top:0;left:14px;transform:translateY(-50%);
-  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.5px;
-  text-transform:uppercase;color:var(--muted);background:var(--bg);
+pre.lang-bash code::before,pre.lang-powershell code::before{content:"$ ";color:#4ADE80;font-weight:700}
+pre.lang-powershell code::before{content:"> ";color:#60A5FA}
+pre .lang-chip{position:absolute;top:9px;left:14px;
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.3px;
+  color:#E2E8F0;background:#1E293B;
   padding:1px 8px;border:1px solid var(--border);border-radius:20px}
-pre.lang-powershell{border-left:3px solid #2563eb}
-pre.lang-bash{border-left:3px solid #16a34a}
+pre.lang-powershell{border-left:5px solid #3B82F6}
+pre.lang-bash{border-left:5px solid #22C55E}
+pre.lang-python{border-left:5px solid #F59E0B}
 
 /* ---- copy button ---- */
-.copy-btn{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;
+.copy-btn{position:absolute;top:7px;right:8px;display:inline-flex;align-items:center;
   gap:6px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;
   color:var(--accent);background:var(--panel);border:1px solid var(--border);
   border-radius:7px;padding:5px 10px;opacity:.85;transition:opacity .12s,background .12s,color .12s}
@@ -122,6 +126,8 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 .stagemap span.end{border-left-color:#E4572E}
 .stagemap i{color:var(--accent);font-style:normal;font-weight:700}
 .content img{max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin:10px 0;background:#fff}
+blockquote.see{background:rgba(34,197,94,.08)!important;border-left-color:#22C55E!important}
+blockquote.see strong:first-child{color:#86EFAC}
 .content blockquote{margin:18px 0;padding:12px 18px;background:var(--panel);
   border:1px solid var(--border);border-left:4px solid var(--accent);
   border-radius:8px;color:var(--text)}
@@ -169,7 +175,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 <div class="layout">
   <aside class="sidebar">
     <p class="toc-title">On this page</p>
-    <nav aria-label="Table of contents"><ul><li class="lvl-2"><a href="#what-you-need">What you need</a></li><li class="lvl-1"><a href="#part-1-relaysimtest">PART 1: RelaySimTest</a></li><li class="lvl-3"><a href="#p11-download">P1.1 Download</a></li><li class="lvl-3"><a href="#p12-the-diagram-we-build">P1.2 The diagram we build</a></li><li class="lvl-1"><a href="#part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</a></li><li class="lvl-2"><a href="#stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</a></li><li class="lvl-3"><a href="#11-before-you-start">1.1 Before you start</a></li><li class="lvl-3"><a href="#12-install-wsl">1.2 Install WSL</a></li><li class="lvl-3"><a href="#13-first-start">1.3 First start</a></li><li class="lvl-2"><a href="#stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</a></li><li class="lvl-2"><a href="#stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</a></li><li class="lvl-2"><a href="#stage-4-powsybl">Stage 4: PowSyBl</a></li><li class="lvl-2"><a href="#stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</a></li><li class="lvl-2"><a href="#stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</a></li><li class="lvl-2"><a href="#stage-7-jupyterlab">Stage 7: JupyterLab</a></li><li class="lvl-2"><a href="#check-your-result">Check your result</a></li><li class="lvl-2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="lvl-2"><a href="#next-time">Next time</a></li><li class="lvl-2"><a href="#tested-on">Tested on</a></li><li class="lvl-2"><a href="#licence">Licence</a></li></ul></nav>
+    <nav aria-label="Table of contents"><ul><li class="lvl-2"><a href="#what-you-need">What you need</a></li><li class="lvl-1"><a href="#part-1-relaysimtest">PART 1: RelaySimTest</a></li><li class="lvl-3"><a href="#p11-download">P1.1 Download</a></li><li class="lvl-3"><a href="#p12-the-diagram-we-build">P1.2 The diagram we build</a></li><li class="lvl-3"><a href="#p13-settings-to-enter">P1.3 Settings to enter</a></li><li class="lvl-3"><a href="#p14-test-case-1-the-25-february-sequence">P1.4 Test case 1: the 25 February sequence</a></li><li class="lvl-3"><a href="#p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</a></li><li class="lvl-1"><a href="#part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</a></li><li class="lvl-2"><a href="#stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</a></li><li class="lvl-3"><a href="#11-before-you-start">1.1 Before you start</a></li><li class="lvl-3"><a href="#12-install-wsl">1.2 Install WSL</a></li><li class="lvl-3"><a href="#13-first-start">1.3 First start</a></li><li class="lvl-2"><a href="#stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</a></li><li class="lvl-2"><a href="#stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</a></li><li class="lvl-2"><a href="#stage-4-powsybl">Stage 4: PowSyBl</a></li><li class="lvl-2"><a href="#stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</a></li><li class="lvl-2"><a href="#stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</a></li><li class="lvl-2"><a href="#stage-7-jupyterlab">Stage 7: JupyterLab</a></li><li class="lvl-2"><a href="#check-your-result">Check your result</a></li><li class="lvl-2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="lvl-2"><a href="#next-time">Next time</a></li><li class="lvl-2"><a href="#tested-on">Tested on</a></li><li class="lvl-2"><a href="#licence">Licence</a></li></ul></nav>
   </aside>
   <main class="content">
 
@@ -179,6 +185,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 </div>
 
 <blockquote>
+<p><strong>Two videos.</strong> The <strong>main video</strong> tells the story of 25 February 2025: what happened, why each defence failed, and what every grid can learn. This <strong>follow along video</strong> rebuilds it with you, step by step, using the commands and values on this page. Watch the main video first if you want the full story. (Video links are added on release day.)</p>
 <p><strong>The model is ours, not the grid operator's.</strong> It is a simplified two area model built from published numbers. It shows the mechanism of 25 February 2025. It is not the system operator's model.</p>
 <p><strong>Where you type.</strong> Two places, and each block says which:</p>
 <ul>
@@ -216,6 +223,148 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 <h3 id="p12-the-diagram-we-build">P1.2 The diagram we build</h3>
 <p><a href="relaysimtest_single_line_diagram.png">The single line diagram we build in the video (PNG).</a></p>
 <p><a href="relaysimtest_single_line_diagram.png"><img alt="The single line diagram we build in RelaySimTest" src="relaysimtest_single_line_diagram.png" /></a></p>
+<h3 id="p13-settings-to-enter">P1.3 Settings to enter</h3>
+<p>Every value we type in the video, in the order we build. Pause the video and copy them from here. They are typical 220 kV values for a model similar to Chile, not the real lines.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System under Test</td>
+<td>Default voltage 220 kV, 50 Hz. Set this first in the new document.</td>
+</tr>
+<tr>
+<td>South system (source)</td>
+<td>220 kV, SIR 0.33, phase angle 0°.</td>
+</tr>
+<tr>
+<td>North system (source)</td>
+<td>220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event).</td>
+</tr>
+<tr>
+<td>Circuit 1 and Circuit 2</td>
+<td>220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km.</td>
+</tr>
+<tr>
+<td>Relay A (circuit 1, Nueva Pan de Azúcar end)</td>
+<td>CT 800/1 A, VT 220 kV/100 V. No injection in this tutorial.</td>
+</tr>
+<tr>
+<td>Autotransformers (2)</td>
+<td>Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus.</td>
+</tr>
+<tr>
+<td>500 kV line</td>
+<td>200 km. R1 0.02, X1 0.32, R0 0.25, X0 1.00 Ω/km.</td>
+</tr>
+<tr>
+<td>Corridor breakers (4)</td>
+<td>Circuit breaker, initial state closed. They trip in the test case at 0.5 s.</td>
+</tr>
+<tr>
+<td>North solar (inverter)</td>
+<td>Source, Inverter, at Punta Colorada. Rated voltage 220 kV, rated power 500 MVA, active power 80 %, reactive power 0 %, current limit 1.2 p.u., negative sequence off, fault ride through k1 2.0 (the default).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Check:</strong> after you propagate the voltage, both buses read 220 kV.</p>
+</blockquote>
+<h3 id="p14-test-case-1-the-25-february-sequence">P1.4 Test case 1: the 25 February sequence</h3>
+<p>Test Manager, Add test case, name it <strong>25 Feb Sequence</strong>. End time: <strong>6000 ms</strong>. Add the events in this order (Scenario Tools tab: Breaker, Add breaker event; Infeed, Add infeed event).</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Element</th>
+<th>Event</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 ms</td>
+<td>Switch 2, Switch 3, Switch 4, Switch 5 (the four corridor breakers)</td>
+<td>Breaker event</td>
+<td>Trip</td>
+</tr>
+<tr>
+<td>500 ms</td>
+<td>North system</td>
+<td>Phase slip event</td>
+<td>Slip angle 180°, slip time period 500 ms</td>
+</tr>
+<tr>
+<td>2070 ms</td>
+<td>North system</td>
+<td>Phase slip event</td>
+<td>Slip off</td>
+</tr>
+<tr>
+<td>2070 ms</td>
+<td>CB A and CB B on circuit 1, both breakers on circuit 2</td>
+<td>Breaker event</td>
+<td>Trip (both ends)</td>
+</tr>
+<tr>
+<td>2070 ms</td>
+<td>South system</td>
+<td>Frequency ramp event</td>
+<td>50 to 47.5 Hz over 3000 ms</td>
+</tr>
+<tr>
+<td>2070 ms</td>
+<td>North system</td>
+<td>Frequency ramp event</td>
+<td>50 to 51 Hz over 3000 ms (illustrative)</td>
+</tr>
+<tr>
+<td>5100 ms</td>
+<td>Infeed A (the South system breaker)</td>
+<td>Breaker event</td>
+<td>Trip</td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>Execute</strong>. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.</p>
+<p>Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s to the split; 5100 ms is 500 ms plus the measured 4.6 s for the south to reach 47.5 Hz. The main video explains each moment.</p>
+<h3 id="p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</h3>
+<p>Add test case, name it <strong>Stable swing</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Element</th>
+<th>Event</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 ms</td>
+<td>Switch 2 to Switch 5</td>
+<td>Breaker event</td>
+<td>Trip</td>
+</tr>
+<tr>
+<td>500 ms</td>
+<td>North system</td>
+<td>Phase slip event</td>
+<td>Slip angle 30°, slip time period 500 ms</td>
+</tr>
+<tr>
+<td>2070 ms</td>
+<td>North system</td>
+<td>Phase slip event</td>
+<td>Slip off</td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>Execute</strong>. Relay A's current still rises and falls with each swing, but its voltage barely moves.</p>
 <hr />
 <h1 id="part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</h1>
 <p>We run part 2 on Linux. On Windows, Linux is built in: it is called WSL. On a Linux PC, skip Stage 1 and open a terminal.</p>
@@ -240,7 +389,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y python3-venv unzip
 </code></pre>
 <p><code>sudo</code> asks for the password you chose. <code>apt update</code> refreshes the list of packages first; without it, the install can fail on a fresh Ubuntu. <code>python3-venv</code> makes Python environments, and <code>unzip</code> unpacks Dynawo.</p>
-<blockquote>
+<blockquote class="see">
 <p><strong>You should see</strong> lines ending with <code>Setting up python3-venv</code> and <code>Setting up unzip</code>, then the prompt again.</p>
 </blockquote>
 <h2 id="stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</h2>
@@ -250,14 +399,14 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 <pre><code class="language-bash">python3 -m venv venv &amp;&amp; source venv/bin/activate
 </code></pre>
 <p>A Python environment keeps this tutorial's packages apart from everything else.</p>
-<blockquote>
+<blockquote class="see">
 <p><strong>You should see</strong> your prompt start with <code>(venv)</code>.</p>
 </blockquote>
 <h2 id="stage-4-powsybl">Stage 4: PowSyBl</h2>
 <pre><code class="language-bash">pip install pypowsybl==1.17.0 matplotlib
 </code></pre>
 <p>PowSyBl builds the grid and runs the load flow. matplotlib draws the plots. The PowSyBl version is pinned to the one we tested.</p>
-<blockquote>
+<blockquote class="see">
 <p><strong>You should see</strong> a last line that starts with <code>Successfully installed</code> and includes <code>pypowsybl-1.17.0</code>.</p>
 </blockquote>
 <h2 id="stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</h2>
@@ -265,14 +414,17 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 </code></pre>
 <pre><code class="language-bash">unzip -q Dynawo_Linux_v1.7.0.zip
 </code></pre>
-<p>Dynawo runs the dynamic simulation: the seconds after the trip. &gt; <strong>You should see</strong>, when you type <code>ls</code>: the zip file and a folder called <code>dynawo</code>.</p>
+<p>Dynawo runs the dynamic simulation: the seconds after the trip.</p>
+<blockquote class="see">
+<p><strong>You should see</strong>, when you type <code>ls</code>: the zip file and a folder called <code>dynawo</code>.</p>
+</blockquote>
 <h2 id="stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</h2>
 <pre><code class="language-bash">curl -LO https://ni8towl.github.io/chile-blackout-tutorial/chile2a_tutorial.ipynb
 </code></pre>
 <pre><code class="language-bash">curl -LO https://ni8towl.github.io/chile-blackout-tutorial/chile2a_dynawo.py
 </code></pre>
 <p>The notebook is the tutorial. The helper holds the published numbers and writes the long Dynawo input files for us. Both must be in the same folder as the <code>dynawo</code> folder.</p>
-<blockquote>
+<blockquote class="see">
 <p><strong>You should see</strong>, when you type <code>ls</code>: <code>chile2a_dynawo.py</code>, <code>chile2a_tutorial.ipynb</code>, <code>dynawo</code>, the zip file and <code>venv</code>.</p>
 </blockquote>
 <p>If you unzip Dynawo somewhere else, change this line in the helper:</p>
@@ -283,7 +435,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 </code></pre>
 <pre><code class="language-bash">jupyter lab
 </code></pre>
-<blockquote>
+<blockquote class="see">
 <p><strong>You should see</strong> a link that starts with <code>http://localhost:8888/lab?token=</code>.</p>
 </blockquote>
 <p>In the Ubuntu window, hold <strong>Ctrl</strong> and click the link that <code>jupyter lab</code> prints. It opens in your browser (on Windows, your Windows browser). Open <code>chile2a_tutorial.ipynb</code> and run the cells from top to bottom.</p>
@@ -379,7 +531,7 @@ pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
 (function(){
   var COPY_SVG='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
   var CHECK_SVG='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
-  var LANG={powershell:'PowerShell',bash:'bash',text:'output'};
+  var LANG={powershell:'Type in PowerShell (as administrator)',bash:'Type in the Ubuntu window',python:'Line in the helper file',text:'output'};
 
   document.querySelectorAll('main pre').forEach(function(pre){
     var code=pre.querySelector('code');

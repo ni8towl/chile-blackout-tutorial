@@ -6,6 +6,8 @@ A follow along companion to the Ni8towl video. Every command is here, in order, 
 <span>Windows</span><i>›</i><span>Ubuntu (WSL)</span><i>›</i><span>Two tools</span><i>›</i><span>Folder and venv</span><i>›</i><span>PowSyBl</span><i>›</i><span>Dynawo</span><i>›</i><span>Notebook</span><i>›</i><span class="end">Result</span>
 </div>
 
+> **Two videos.** The **main video** tells the story of 25 February 2025: what happened, why each defence failed, and what every grid can learn. This **follow along video** rebuilds it with you, step by step, using the commands and values on this page. Watch the main video first if you want the full story. (Video links are added on release day.)
+
 > **The model is ours, not the grid operator's.** It is a simplified two area model built from published numbers. It shows the mechanism of 25 February 2025. It is not the system operator's model.
 
 > **Where you type.** Two places, and each block says which:
@@ -41,6 +43,54 @@ RelaySimTest simulates the power system and shows the currents and voltages a re
 [The single line diagram we build in the video (PNG).](relaysimtest_single_line_diagram.png)
 
 [![The single line diagram we build in RelaySimTest](relaysimtest_single_line_diagram.png)](relaysimtest_single_line_diagram.png)
+
+### P1.3 Settings to enter
+
+Every value we type in the video, in the order we build. Pause the video and copy them from here. They are typical 220 kV values for a model similar to Chile, not the real lines.
+
+| Element | What to enter |
+|---|---|
+| System under Test | Default voltage 220 kV, 50 Hz. Set this first in the new document. |
+| South system (source) | 220 kV, SIR 0.33, phase angle 0°. |
+| North system (source) | 220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event). |
+| Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. |
+| Relay A (circuit 1, Nueva Pan de Azúcar end) | CT 800/1 A, VT 220 kV/100 V. No injection in this tutorial. |
+| Autotransformers (2) | Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus. |
+| 500 kV line | 200 km. R1 0.02, X1 0.32, R0 0.25, X0 1.00 Ω/km. |
+| Corridor breakers (4) | Circuit breaker, initial state closed. They trip in the test case at 0.5 s. |
+| North solar (inverter) | Source, Inverter, at Punta Colorada. Rated voltage 220 kV, rated power 500 MVA, active power 80 %, reactive power 0 %, current limit 1.2 p.u., negative sequence off, fault ride through k1 2.0 (the default). |
+
+> **Check:** after you propagate the voltage, both buses read 220 kV.
+
+### P1.4 Test case 1: the 25 February sequence
+
+Test Manager, Add test case, name it **25 Feb Sequence**. End time: **6000 ms**. Add the events in this order (Scenario Tools tab: Breaker, Add breaker event; Infeed, Add infeed event).
+
+| Time | Element | Event | Settings |
+|---|---|---|---|
+| 500 ms | Switch 2, Switch 3, Switch 4, Switch 5 (the four corridor breakers) | Breaker event | Trip |
+| 500 ms | North system | Phase slip event | Slip angle 180°, slip time period 500 ms |
+| 2070 ms | North system | Phase slip event | Slip off |
+| 2070 ms | CB A and CB B on circuit 1, both breakers on circuit 2 | Breaker event | Trip (both ends) |
+| 2070 ms | South system | Frequency ramp event | 50 to 47.5 Hz over 3000 ms |
+| 2070 ms | North system | Frequency ramp event | 50 to 51 Hz over 3000 ms (illustrative) |
+| 5100 ms | Infeed A (the South system breaker) | Breaker event | Trip |
+
+Then **Execute**. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.
+
+Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s to the split; 5100 ms is 500 ms plus the measured 4.6 s for the south to reach 47.5 Hz. The main video explains each moment.
+
+### P1.5 Test case 2: the stable swing
+
+Add test case, name it **Stable swing**.
+
+| Time | Element | Event | Settings |
+|---|---|---|---|
+| 500 ms | Switch 2 to Switch 5 | Breaker event | Trip |
+| 500 ms | North system | Phase slip event | Slip angle 30°, slip time period 500 ms |
+| 2070 ms | North system | Phase slip event | Slip off |
+
+Then **Execute**. Relay A's current still rises and falls with each swing, but its voltage barely moves.
 
 ---
 
@@ -119,7 +169,9 @@ curl -LO https://github.com/dynawo/dynawo/releases/download/v1.7.0/Dynawo_Linux_
 unzip -q Dynawo_Linux_v1.7.0.zip
 ```
 
-Dynawo runs the dynamic simulation: the seconds after the trip. > **You should see**, when you type `ls`: the zip file and a folder called `dynawo`.
+Dynawo runs the dynamic simulation: the seconds after the trip.
+
+> **You should see**, when you type `ls`: the zip file and a folder called `dynawo`.
 
 ## Stage 6: The notebook and the helper
 
