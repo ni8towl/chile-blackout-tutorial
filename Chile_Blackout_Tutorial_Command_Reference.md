@@ -65,7 +65,7 @@ Every value we type in the video, in the order we build. Pause the video and cop
 
 ### P1.4 Test case 1: the 25 February sequence
 
-Test Manager, Add test case, name it **25 Feb Sequence**. End time: **6000 ms**. Add the events in this order. Click the element in the diagram first, then use the Scenario Tools tab. For a breaker: Add breaker event, then Trip. For a source: Add infeed event, then pick the event type (for example Add phase slip event). For a phase slip, choose **Phase slip enabled** or **Phase slip disabled** under Event Settings. Type the time in **Absolute time**.
+Leave the power system: in the **Test cases** list on the left, right-click and choose **Add test case**. Pick **Simulation test** and click **Add test case**. Rename it **25 Feb Sequence**. To open it, click the small arrow at the left of the test case in the Test Manager. End time: **6000 ms**. Add the events in this order. Click the element in the diagram first, then use the Scenario Tools tab. For a breaker: Add breaker event, then Trip. For a source: Add infeed event, then pick the event type (for example Add phase slip event). For a phase slip, choose **Phase slip enabled** or **Phase slip disabled** under Event Settings. Type the time in **Absolute time**.
 
 | Time | Element | Event | Settings |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s 
 
 ### P1.5 Test case 2: the stable swing
 
-Add test case, name it **Stable swing**.
+Add another test case the same way, and name it **Stable swing**.
 
 | Time | Element | Event | Settings |
 |---|---|---|---|

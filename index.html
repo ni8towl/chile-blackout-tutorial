@@ -281,7 +281,7 @@ blockquote.see strong:first-child{color:#166534}
 <p><strong>Check:</strong> after you propagate the voltage, both buses read 220 kV.</p>
 </blockquote>
 <h3 id="p14-test-case-1-the-25-february-sequence">P1.4 Test case 1: the 25 February sequence</h3>
-<p>Test Manager, Add test case, name it <strong>25 Feb Sequence</strong>. End time: <strong>6000 ms</strong>. Add the events in this order. Click the element in the diagram first, then use the Scenario Tools tab. For a breaker: Add breaker event, then Trip. For a source: Add infeed event, then pick the event type (for example Add phase slip event). For a phase slip, choose <strong>Phase slip enabled</strong> or <strong>Phase slip disabled</strong> under Event Settings. Type the time in <strong>Absolute time</strong>.</p>
+<p>Leave the power system: in the <strong>Test cases</strong> list on the left, right-click and choose <strong>Add test case</strong>. Pick <strong>Simulation test</strong> and click <strong>Add test case</strong>. Rename it <strong>25 Feb Sequence</strong>. To open it, click the small arrow at the left of the test case in the Test Manager. End time: <strong>6000 ms</strong>. Add the events in this order. Click the element in the diagram first, then use the Scenario Tools tab. For a breaker: Add breaker event, then Trip. For a source: Add infeed event, then pick the event type (for example Add phase slip event). For a phase slip, choose <strong>Phase slip enabled</strong> or <strong>Phase slip disabled</strong> under Event Settings. Type the time in <strong>Absolute time</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -340,7 +340,7 @@ blockquote.see strong:first-child{color:#166534}
 <p>RelaySimTest calculates the signals as you add each event, with no test set connected. Do not press Execute: that button injects through a CMC. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.</p>
 <p>Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s to the split; 5100 ms is 500 ms plus the measured 4.6 s for the south to reach 47.5 Hz. The main video explains each moment.</p>
 <h3 id="p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</h3>
-<p>Add test case, name it <strong>Stable swing</strong>.</p>
+<p>Add another test case the same way, and name it <strong>Stable swing</strong>.</p>
 <table>
 <thead>
 <tr>
