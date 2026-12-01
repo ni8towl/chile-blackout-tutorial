@@ -50,33 +50,34 @@ Every value we type in the video, in the order we build. Pause the video and cop
 
 | Element | What to enter |
 |---|---|
-| System under Test | Default voltage 220 kV, 50 Hz. Set this first in the new document. |
-| South system (source) | 220 kV, SIR 0.33, phase angle 0°. |
-| North system (source) | 220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event). |
-| Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. |
-| Relay A (circuit 1, Nueva Pan de Azúcar end) | CT 800/1 A, VT 220 kV/100 V. No injection in this tutorial. |
+| System under Test | Default voltage 220 kV, 50 Hz. Tip: set this first and you type less. In the video we set it at the end. |
+| South system (source) | 220 kV, SIR 0.33, phase angle 0°, fed line Circuit 1. |
+| North system (source) | 220 kV, SIR 0.33, phase angle 20° (a heavier flow before the event), fed line Circuit 1. |
+| Circuit 1 and Circuit 2 | 220 kV, 90 km. R1 0.06, X1 0.40, R0 0.30, X0 1.20 Ω/km. RelaySimTest shows small values in mΩ/km: 0.06 Ω/km appears as 60.000 mΩ/km. Circuit 2 is a copy of Circuit 1: select the line with its breakers and transformers, then Home, Duplicate elements. |
+| Relay A (circuit 1, Nueva Pan de Azúcar end) | CT A 800/1 A. VT A 220 kV/100 V (the 220 kV follows the bus). No injection in this tutorial. |
+| CT B (circuit 1, Punta Colorada end) | 800/1 A. |
 | Autotransformers (2) | Autotransformer element, YNa0. Primary 500 kV, secondary 220 kV, 750 MVA, vsc 12 %, real part 0.3 %. Delta compensation winding on, neutral solidly earthed. The 220 kV side faces its bus. |
-| 500 kV line | 200 km. R1 0.02, X1 0.32, R0 0.25, X0 1.00 Ω/km. |
+| 500 kV line | Name 500kV corridor. 200 km. R1 0.02, X1 0.32, R0 0.25, X0 1.00 Ω/km. |
 | Corridor breakers (4) | Circuit breaker, initial state closed. They trip in the test case at 0.5 s. |
-| North solar (inverter) | Source, Inverter, at Punta Colorada. Rated voltage 220 kV, rated power 500 MVA, active power 80 %, reactive power 0 %, current limit 1.2 p.u., negative sequence off, fault ride through k1 2.0 (the default). |
+| North solar (inverter) | Home, Source, Inverter, at Punta Colorada. It arrives as "Grid-following inverter 1": name it North solar. Rated voltage 220 kV, rated power 500 MVA, active power 80 %, reactive power 0 %, current limit 1.2 p.u., negative sequence off, fault ride through k1 2.0 (the default). |
 
 > **Check:** after you propagate the voltage, both buses read 220 kV.
 
 ### P1.4 Test case 1: the 25 February sequence
 
-Test Manager, Add test case, name it **25 Feb Sequence**. End time: **6000 ms**. Add the events in this order (Scenario Tools tab: Breaker, Add breaker event; Infeed, Add infeed event).
+Test Manager, Add test case, name it **25 Feb Sequence**. End time: **6000 ms**. Add the events in this order. Click the element in the diagram first, then use the Scenario Tools tab. For a breaker: Add breaker event, then Trip. For a source: Add infeed event, then pick the event type (for example Add phase slip event). For a phase slip, choose **Phase slip enabled** or **Phase slip disabled** under Event Settings. Type the time in **Absolute time**.
 
 | Time | Element | Event | Settings |
 |---|---|---|---|
 | 500 ms | Switch 2, Switch 3, Switch 4, Switch 5 (the four corridor breakers) | Breaker event | Trip |
-| 500 ms | North system | Phase slip event | Slip angle 180°, slip time period 500 ms |
-| 2070 ms | North system | Phase slip event | Slip off |
+| 500 ms | North system | Phase slip enabled | Slip angle 180°, slip time period 500 ms |
+| 2070 ms | North system | Phase slip disabled | |
 | 2070 ms | CB A and CB B on circuit 1, both breakers on circuit 2 | Breaker event | Trip (both ends) |
 | 2070 ms | South system | Frequency ramp event | 50 to 47.5 Hz over 3000 ms |
 | 2070 ms | North system | Frequency ramp event | 50 to 51 Hz over 3000 ms (illustrative) |
 | 5100 ms | Infeed A (the South system breaker) | Breaker event | Trip |
 
-Then **Execute**. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.
+RelaySimTest calculates the signals as you add each event, with no test set connected. Do not press Execute: that button injects through a CMC. Relay A's voltage collapses three times, then goes to zero at 2.07 s. Put cursor A at 2.07 s and cursor B at 5.1 s: three seconds from the split to darkness.
 
 Why these times: 2070 ms is the first trip at 500 ms plus the published 1.566 s to the split; 5100 ms is 500 ms plus the measured 4.6 s for the south to reach 47.5 Hz. The main video explains each moment.
 
@@ -87,10 +88,10 @@ Add test case, name it **Stable swing**.
 | Time | Element | Event | Settings |
 |---|---|---|---|
 | 500 ms | Switch 2 to Switch 5 | Breaker event | Trip |
-| 500 ms | North system | Phase slip event | Slip angle 30°, slip time period 500 ms |
-| 2070 ms | North system | Phase slip event | Slip off |
+| 500 ms | North system | Phase slip enabled | Slip angle 30°, slip time period 500 ms |
+| 2070 ms | North system | Phase slip disabled | |
 
-Then **Execute**. Relay A's current still rises and falls with each swing, but its voltage barely moves.
+RelaySimTest updates the signals as you add the events. Relay A's current still rises and falls with each swing, but its voltage barely moves.
 
 ---
 

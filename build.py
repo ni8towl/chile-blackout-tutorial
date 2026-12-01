@@ -83,9 +83,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{
-  --bg:#0A0E1A; --panel:#131A2C; --panel-2:#0F1626; --text:#B8C0D4;
-  --heading:#FFFFFF; --accent:#06B6D4; --accent-dim:#0e7d92; --muted:#7E89A6;
-  --border:#222C44; --warn:#F59E0B; --warn-bg:#241c0d;
+  --bg:#F6F7F9; --panel:#FFFFFF; --panel-2:#EEF1F5; --text:#27303F;
+  --heading:#0B1220; --accent:#0E7490; --accent-dim:#0e7d92; --muted:#5B6578;
+  --border:#D9DEE7; --warn:#B45309; --warn-bg:#FFF7E6;
+  --hdr:#0A0E1A; --hdr-text:#FFFFFF; --hdr-accent:#06B6D4; --hdr-muted:#9AA4BD;
   --mono:ui-monospace,"Cascadia Code","JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;
   --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
 }}
@@ -101,22 +102,22 @@ a:hover{{text-decoration:underline}}
 
 /* ---- header ---- */
 .site-header{{
-  position:sticky;top:0;z-index:50;background:rgba(10,14,26,.92);
+  position:sticky;top:0;z-index:50;background:rgba(10,14,26,.96);
   backdrop-filter:saturate(140%) blur(8px);
   border-bottom:1px solid var(--border);
 }}
 .header-inner{{max-width:1200px;margin:0 auto;padding:14px 24px;
   display:flex;align-items:center;gap:20px;flex-wrap:wrap}}
 .brand{{display:flex;flex-direction:column;line-height:1.15}}
-.brand .name{{font-weight:700;color:var(--heading);font-size:18px;letter-spacing:.2px}}
-.brand .name b{{color:var(--accent)}}
-.brand .tag{{font-size:12px;color:var(--muted)}}
+.brand .name{{font-weight:700;color:var(--hdr-text);font-size:18px;letter-spacing:.2px}}
+.brand .name b{{color:var(--hdr-accent)}}
+.brand .tag{{font-size:12px;color:var(--hdr-muted)}}
 .header-titles{{flex:1;min-width:220px}}
-.header-titles h1{{font-size:16px;margin:0;color:var(--heading);font-weight:600;line-height:1.3}}
-.header-titles .subtitle{{font-size:13px;color:var(--muted);margin-top:2px}}
+.header-titles h1{{font-size:16px;margin:0;color:var(--hdr-text);font-weight:600;line-height:1.3}}
+.header-titles .subtitle{{font-size:13px;color:var(--hdr-muted);margin-top:2px}}
 .yt-link{{
   display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
-  background:var(--accent);color:#04222a;font-weight:600;font-size:13px;
+  background:var(--hdr-accent);color:#04222a;font-weight:600;font-size:13px;
   padding:9px 14px;border-radius:8px;border:1px solid transparent;
 }}
 .yt-link:hover{{background:#22c9e6;text-decoration:none}}
@@ -145,8 +146,8 @@ a:hover{{text-decoration:underline}}
 .content h2{{font-size:23px;margin:40px 0 8px}}
 .content h3{{font-size:18.5px;margin:34px 0 6px;color:var(--accent)}}
 .content p{{margin:14px 0}}
-.content strong{{color:#dfe5f2;font-weight:600}}
-.content em{{color:#cdd5e8}}
+.content strong{{color:var(--heading);font-weight:650}}
+.content em{{color:var(--text)}}
 .content hr{{border:0;border-top:1px solid var(--border);margin:38px 0}}
 .content ul,.content ol{{padding-left:22px}}
 .content li{{margin:6px 0}}
@@ -154,11 +155,11 @@ a:hover{{text-decoration:underline}}
 
 /* ---- inline + block code ---- */
 code{{font-family:var(--mono);font-size:.86em}}
-:not(pre)>code{{background:#1b2236;color:#cfe9f2;padding:.12em .4em;
+:not(pre)>code{{background:#E8ECF2;color:#0B3B4A;padding:.12em .4em;
   border-radius:4px;border:1px solid var(--border)}}
-pre{{position:relative;background:#02040A;border:1px solid #2A3A58;
+pre{{position:relative;background:#0B1020;border:1px solid #0B1020;
   border-radius:10px;margin:22px 0 18px;padding:46px 18px 16px 18px;overflow:auto;
-  box-shadow:0 6px 24px rgba(0,0,0,.45)}}
+  box-shadow:0 4px 14px rgba(11,16,32,.25)}}
 pre code{{font-size:15.5px;line-height:1.6;color:#F1F5F9;background:none;
   border:0;padding:0;display:block;white-space:pre}}
 pre.lang-bash code::before,pre.lang-powershell code::before{{content:"$ ";color:#4ADE80;font-weight:700}}
@@ -166,7 +167,7 @@ pre.lang-powershell code::before{{content:"> ";color:#60A5FA}}
 pre .lang-chip{{position:absolute;top:9px;left:14px;
   font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.3px;
   color:#E2E8F0;background:#1E293B;
-  padding:1px 8px;border:1px solid var(--border);border-radius:20px}}
+  padding:1px 8px;border:1px solid #334155;border-radius:20px}}
 pre.lang-powershell{{border-left:5px solid #3B82F6}}
 pre.lang-bash{{border-left:5px solid #22C55E}}
 pre.lang-python{{border-left:5px solid #F59E0B}}
@@ -174,10 +175,10 @@ pre.lang-python{{border-left:5px solid #F59E0B}}
 /* ---- copy button ---- */
 .copy-btn{{position:absolute;top:7px;right:8px;display:inline-flex;align-items:center;
   gap:6px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;
-  color:var(--accent);background:var(--panel);border:1px solid var(--border);
+  color:#67E8F9;background:#1E293B;border:1px solid #334155;
   border-radius:7px;padding:5px 10px;opacity:.85;transition:opacity .12s,background .12s,color .12s}}
 pre:hover .copy-btn,.copy-btn:focus-visible{{opacity:1}}
-.copy-btn:hover{{background:#1c2540;color:#22c9e6}}
+.copy-btn:hover{{background:#273449;color:#A5F3FC}}
 .copy-btn:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 .copy-btn svg{{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}}
@@ -188,26 +189,27 @@ pre:hover .copy-btn,.copy-btn:focus-visible{{opacity:1}}
   display:block;overflow-x:auto}}
 .content th,.content td{{border:1px solid var(--border);padding:9px 12px;
   text-align:left;vertical-align:top}}
-.content thead th{{background:var(--panel);color:var(--heading);font-weight:600}}
-.content tbody tr:nth-child(even){{background:rgba(19,26,44,.45)}}
+.content thead th{{background:#E3E8EF;color:var(--heading);font-weight:650}}
+.content tbody tr:nth-child(even){{background:#F1F4F8}}
+.content tbody tr:nth-child(odd){{background:#FFFFFF}}
 .content td code{{white-space:nowrap}}
 
 /* ---- blockquote callouts ---- */
 .stagemap{{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 22px}}
-.stagemap span{{background:var(--panel);border-left:4px solid var(--accent);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--heading)}}
+.stagemap span{{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--heading)}}
 .stagemap span.end{{border-left-color:#E4572E}}
 .stagemap i{{color:var(--accent);font-style:normal;font-weight:700}}
-.content img{{max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin:10px 0;background:#fff}}
-blockquote.see{{background:rgba(34,197,94,.08)!important;border-left-color:#22C55E!important}}
-blockquote.see strong:first-child{{color:#86EFAC}}
-.content blockquote{{margin:18px 0;padding:12px 18px;background:var(--panel);
+.content img{{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--border);margin:10px 0;background:#fff}}
+blockquote.see{{background:#ECFDF3!important;border-left-color:#16A34A!important}}
+blockquote.see strong:first-child{{color:#166534}}
+.content blockquote{{margin:18px 0;padding:12px 18px;background:#EAF6F9;
   border:1px solid var(--border);border-left:4px solid var(--accent);
   border-radius:8px;color:var(--text)}}
 .content blockquote p{{margin:8px 0}}
 .content blockquote p:first-child{{margin-top:0}}
 .content blockquote p:last-child{{margin-bottom:0}}
 .content blockquote.warn{{border-left-color:var(--warn);background:var(--warn-bg)}}
-.content blockquote.warn strong{{color:#ffd591}}
+.content blockquote.warn strong{{color:#92400E}}
 
 /* ---- footer ---- */
 .site-footer{{border-top:1px solid var(--border);margin-top:30px}}
