@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Rebuild the Chilean Blackout with Free Tools (Command Reference) - Ni8towl</title>
+<meta name="description" content="Companion command reference for the Ni8towl follow along video: rebuild the Chilean blackout of 25 February 2025 with RelaySimTest, PowSyBl and Dynawo. Every command, copy and paste ready.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E1A; --panel:#131A2C; --panel-2:#0F1626; --text:#B8C0D4;
+  --heading:#FFFFFF; --accent:#06B6D4; --accent-dim:#0e7d92; --muted:#7E89A6;
+  --border:#222C44; --warn:#F59E0B; --warn-bg:#241c0d;
+  --mono:ui-monospace,"Cascadia Code","JetBrains Mono","Fira Code",Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---- header ---- */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(10,14,26,.92);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{max-width:1200px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand .name{font-weight:700;color:var(--heading);font-size:18px;letter-spacing:.2px}
+.brand .name b{color:var(--accent)}
+.brand .tag{font-size:12px;color:var(--muted)}
+.header-titles{flex:1;min-width:220px}
+.header-titles h1{font-size:16px;margin:0;color:var(--heading);font-weight:600;line-height:1.3}
+.header-titles .subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+.yt-link{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  background:var(--accent);color:#04222a;font-weight:600;font-size:13px;
+  padding:9px 14px;border-radius:8px;border:1px solid transparent;
+}
+.yt-link:hover{background:#22c9e6;text-decoration:none}
+.yt-link svg{width:16px;height:16px;fill:currentColor}
+
+/* ---- layout ---- */
+.layout{max-width:1200px;margin:0 auto;display:grid;
+  grid-template-columns:280px minmax(0,1fr);gap:40px;padding:0 24px}
+.sidebar{position:sticky;top:74px;align-self:start;height:calc(100vh - 74px);
+  overflow-y:auto;padding:24px 8px 40px 0}
+.sidebar .toc-title{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--muted);font-weight:600;margin:0 0 10px 4px}
+.sidebar nav ul{list-style:none;margin:0;padding:0}
+.sidebar nav li a{display:block;padding:5px 10px;border-radius:6px;
+  color:var(--text);font-size:13.5px;border-left:2px solid transparent;
+  overflow:hidden;text-overflow:ellipsis}
+.sidebar nav li a:hover{background:var(--panel);text-decoration:none;color:var(--heading)}
+.sidebar nav li.lvl-1 a{font-weight:600;color:var(--heading);margin-top:10px}
+.sidebar nav li.lvl-2 a{padding-left:18px}
+.sidebar nav li.lvl-3 a{padding-left:28px;color:var(--text)}
+.sidebar nav li a.active{border-left-color:var(--accent);background:var(--panel);color:var(--accent)}
+
+.content{padding:28px 0 60px;min-width:0}
+.content h1,.content h2,.content h3{color:var(--heading);line-height:1.25;scroll-margin-top:84px}
+.content h1{font-size:30px;margin:48px 0 8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.content h2{font-size:23px;margin:40px 0 8px}
+.content h3{font-size:18.5px;margin:34px 0 6px;color:var(--accent)}
+.content p{margin:14px 0}
+.content strong{color:#dfe5f2;font-weight:600}
+.content em{color:#cdd5e8}
+.content hr{border:0;border-top:1px solid var(--border);margin:38px 0}
+.content ul,.content ol{padding-left:22px}
+.content li{margin:6px 0}
+.content li::marker{color:var(--accent)}
+
+/* ---- inline + block code ---- */
+code{font-family:var(--mono);font-size:.86em}
+:not(pre)>code{background:#1b2236;color:#cfe9f2;padding:.12em .4em;
+  border-radius:4px;border:1px solid var(--border)}
+pre{position:relative;background:var(--panel-2);border:1px solid var(--border);
+  border-radius:10px;margin:18px 0;padding:16px 16px 16px;overflow:auto}
+pre code{font-size:13.5px;line-height:1.6;color:#d6e2f0;background:none;
+  border:0;padding:0;display:block;white-space:pre}
+pre .lang-chip{position:absolute;top:0;left:14px;transform:translateY(-50%);
+  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.5px;
+  text-transform:uppercase;color:var(--muted);background:var(--bg);
+  padding:1px 8px;border:1px solid var(--border);border-radius:20px}
+pre.lang-powershell{border-left:3px solid #2563eb}
+pre.lang-bash{border-left:3px solid #16a34a}
+
+/* ---- copy button ---- */
+.copy-btn{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;
+  gap:6px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--accent);background:var(--panel);border:1px solid var(--border);
+  border-radius:7px;padding:5px 10px;opacity:.85;transition:opacity .12s,background .12s,color .12s}
+pre:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
+.copy-btn:hover{background:#1c2540;color:#22c9e6}
+.copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.copy-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.copy-btn.copied{color:#22e69a;border-color:#1d5b43;background:#10241c}
+
+/* ---- tables ---- */
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;
+  display:block;overflow-x:auto}
+.content th,.content td{border:1px solid var(--border);padding:9px 12px;
+  text-align:left;vertical-align:top}
+.content thead th{background:var(--panel);color:var(--heading);font-weight:600}
+.content tbody tr:nth-child(even){background:rgba(19,26,44,.45)}
+.content td code{white-space:nowrap}
+
+/* ---- blockquote callouts ---- */
+.stagemap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 22px}
+.stagemap span{background:var(--panel);border-left:4px solid var(--accent);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--heading)}
+.stagemap span.end{border-left-color:#E4572E}
+.stagemap i{color:var(--accent);font-style:normal;font-weight:700}
+.content img{max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin:10px 0;background:#fff}
+.content blockquote{margin:18px 0;padding:12px 18px;background:var(--panel);
+  border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:8px;color:var(--text)}
+.content blockquote p{margin:8px 0}
+.content blockquote p:first-child{margin-top:0}
+.content blockquote p:last-child{margin-bottom:0}
+.content blockquote.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.content blockquote.warn strong{color:#ffd591}
+
+/* ---- footer ---- */
+.site-footer{border-top:1px solid var(--border);margin-top:30px}
+.footer-inner{max-width:1200px;margin:0 auto;padding:26px 24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:13.5px;color:var(--muted)}
+.footer-inner a{color:var(--accent)}
+
+/* ---- responsive ---- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .sidebar{position:static;height:auto;overflow:visible;padding:18px 0;
+    border-bottom:1px solid var(--border)}
+  .sidebar nav{max-height:42vh;overflow-y:auto}
+  .header-titles h1{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="name">Ni<b>8</b>towl</span>
+      <span class="tag">Engineering the modern grid</span>
+    </div>
+    <div class="header-titles">
+      <h1>Rebuild the Chilean Blackout with Free Tools (Command Reference)</h1>
+      <div class="subtitle">Companion command reference for the Ni8towl video</div>
+    </div>
+    <a class="yt-link" href="https://www.youtube.com/@ni8towl" id="yt-link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M23 12c0-3-.3-4.6-.5-5.4a2.8 2.8 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.6a2.8 2.8 0 0 0-2 2C1.3 7.4 1 9 1 12s.3 4.6.5 5.4a2.8 2.8 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.6a2.8 2.8 0 0 0 2-2c.2-.8.5-2.4.5-5.4z"/><path d="M10 15.5l5-3.5-5-3.5z" fill="#04222a" stroke="none"/></svg>
+      Watch the video
+    </a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <p class="toc-title">On this page</p>
+    <nav aria-label="Table of contents"><ul><li class="lvl-2"><a href="#what-you-need">What you need</a></li><li class="lvl-1"><a href="#part-1-relaysimtest">PART 1: RelaySimTest</a></li><li class="lvl-3"><a href="#p11-download">P1.1 Download</a></li><li class="lvl-3"><a href="#p12-the-diagram-we-build">P1.2 The diagram we build</a></li><li class="lvl-1"><a href="#part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</a></li><li class="lvl-2"><a href="#stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</a></li><li class="lvl-3"><a href="#11-before-you-start">1.1 Before you start</a></li><li class="lvl-3"><a href="#12-install-wsl">1.2 Install WSL</a></li><li class="lvl-3"><a href="#13-first-start">1.3 First start</a></li><li class="lvl-2"><a href="#stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</a></li><li class="lvl-2"><a href="#stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</a></li><li class="lvl-2"><a href="#stage-4-powsybl">Stage 4: PowSyBl</a></li><li class="lvl-2"><a href="#stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</a></li><li class="lvl-2"><a href="#stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</a></li><li class="lvl-2"><a href="#stage-7-jupyterlab">Stage 7: JupyterLab</a></li><li class="lvl-2"><a href="#check-your-result">Check your result</a></li><li class="lvl-2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="lvl-2"><a href="#next-time">Next time</a></li><li class="lvl-2"><a href="#tested-on">Tested on</a></li><li class="lvl-2"><a href="#licence">Licence</a></li></ul></nav>
+  </aside>
+  <main class="content">
+
+<p>A follow along companion to the Ni8towl video. Every command is here, in order, with a short note on why it is there. Copy each block, paste it, press Enter.</p>
+<div class="stagemap">
+<span>Windows</span><i>›</i><span>Ubuntu (WSL)</span><i>›</i><span>Two tools</span><i>›</i><span>Folder and venv</span><i>›</i><span>PowSyBl</span><i>›</i><span>Dynawo</span><i>›</i><span>Notebook</span><i>›</i><span class="end">Result</span>
+</div>
+
+<blockquote>
+<p><strong>The model is ours, not the grid operator's.</strong> It is a simplified two area model built from published numbers. It shows the mechanism of 25 February 2025. It is not the system operator's model.</p>
+<p><strong>Where you type.</strong> Two places, and each block says which:</p>
+<ul>
+<li><strong>PowerShell</strong> on Windows, only once, to install WSL.</li>
+<li><strong>The Ubuntu window</strong> (or a terminal on a Linux PC) for everything else. The prompt looks like <code>ni8towl@chile:~$</code>, with your own user name.</li>
+</ul>
+<p>The <code>$</code> at the start of a prompt is the computer talking. You type only what comes after it.</p>
+<p><strong>To paste in the Ubuntu window</strong>, press <strong>Ctrl+Shift+V</strong> or right click. Ctrl+V does not paste in every terminal.</p>
+</blockquote>
+<hr />
+<h2 id="what-you-need">What you need</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 1</td>
+<td>RelaySimTest 5.20 or newer (Windows). Free download after a short registration.</td>
+</tr>
+<tr>
+<td>Part 2</td>
+<td>A Windows 10 (version 2004 or later) or Windows 11 PC with WSL, or a Linux PC with Python 3.12 or 3.13.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="part-1-relaysimtest">PART 1: RelaySimTest</h1>
+<h3 id="p11-download">P1.1 Download</h3>
+<p>Go to <strong>omicronenergy.com</strong> and open the <strong>RelaySimTest</strong> page. Fill in the short form under <strong>Download Software Demo</strong> to register. The download is free. You need <strong>version 5.20 or newer</strong>, for the inverter model.</p>
+<p>RelaySimTest simulates the power system and shows the currents and voltages a relay would see, with no test set connected. In this tutorial there is no fault: only breaker and source events. You need a CMC test set and a licence only to inject these signals into a real relay, and a separate licence to inject with the inverter model.</p>
+<h3 id="p12-the-diagram-we-build">P1.2 The diagram we build</h3>
+<p><a href="relaysimtest_single_line_diagram.png">The single line diagram we build in the video (PNG).</a></p>
+<p><a href="relaysimtest_single_line_diagram.png"><img alt="The single line diagram we build in RelaySimTest" src="relaysimtest_single_line_diagram.png" /></a></p>
+<hr />
+<h1 id="part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</h1>
+<p>We run part 2 on Linux. On Windows, Linux is built in: it is called WSL. On a Linux PC, skip Stage 1 and open a terminal.</p>
+<h2 id="stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</h2>
+<h3 id="11-before-you-start">1.1 Before you start</h3>
+<ul>
+<li>Windows 10 version 2004 or later, or Windows 11.</li>
+<li>Hardware virtualization must be switched on in the BIOS. If <code>wsl --install</code> reports a virtualization error, that is the fix.</li>
+</ul>
+<h3 id="12-install-wsl">1.2 Install WSL</h3>
+<p>Open <strong>PowerShell as administrator</strong> (right click PowerShell, Run as administrator), then type:</p>
+<pre><code class="language-powershell">wsl --install
+</code></pre>
+<p>Restart the PC when it asks.</p>
+<h3 id="13-first-start">1.3 First start</h3>
+<p>After the restart, an <strong>Ubuntu window</strong> opens. It asks you to choose a <strong>user name</strong> and a <strong>password</strong>. Remember the password: the next stage needs it. The password does not show while you type. That is normal.</p>
+<blockquote>
+<p><strong>No Ubuntu window?</strong> Open <strong>Ubuntu</strong> from the Start menu.</p>
+</blockquote>
+<p>From here on, every command goes in the Ubuntu window.</p>
+<h2 id="stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</h2>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y python3-venv unzip
+</code></pre>
+<p><code>sudo</code> asks for the password you chose. <code>apt update</code> refreshes the list of packages first; without it, the install can fail on a fresh Ubuntu. <code>python3-venv</code> makes Python environments, and <code>unzip</code> unpacks Dynawo.</p>
+<blockquote>
+<p><strong>You should see</strong> lines ending with <code>Setting up python3-venv</code> and <code>Setting up unzip</code>, then the prompt again.</p>
+</blockquote>
+<h2 id="stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</h2>
+<pre><code class="language-bash">mkdir ~/chile_blackout &amp;&amp; cd ~/chile_blackout
+</code></pre>
+<p>The folder lives in Ubuntu's home folder. Keep it there, not under <code>/mnt/c</code>: Windows folders are slow from WSL and can stop Dynawo from running.</p>
+<pre><code class="language-bash">python3 -m venv venv &amp;&amp; source venv/bin/activate
+</code></pre>
+<p>A Python environment keeps this tutorial's packages apart from everything else.</p>
+<blockquote>
+<p><strong>You should see</strong> your prompt start with <code>(venv)</code>.</p>
+</blockquote>
+<h2 id="stage-4-powsybl">Stage 4: PowSyBl</h2>
+<pre><code class="language-bash">pip install pypowsybl==1.17.0 matplotlib
+</code></pre>
+<p>PowSyBl builds the grid and runs the load flow. matplotlib draws the plots. The PowSyBl version is pinned to the one we tested.</p>
+<blockquote>
+<p><strong>You should see</strong> a last line that starts with <code>Successfully installed</code> and includes <code>pypowsybl-1.17.0</code>.</p>
+</blockquote>
+<h2 id="stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</h2>
+<pre><code class="language-bash">curl -LO https://github.com/dynawo/dynawo/releases/download/v1.7.0/Dynawo_Linux_v1.7.0.zip
+</code></pre>
+<pre><code class="language-bash">unzip -q Dynawo_Linux_v1.7.0.zip
+</code></pre>
+<p>Dynawo runs the dynamic simulation: the seconds after the trip. &gt; <strong>You should see</strong>, when you type <code>ls</code>: the zip file and a folder called <code>dynawo</code>.</p>
+<h2 id="stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</h2>
+<pre><code class="language-bash">curl -LO https://ni8towl.github.io/chile-blackout-tutorial/chile2a_tutorial.ipynb
+</code></pre>
+<pre><code class="language-bash">curl -LO https://ni8towl.github.io/chile-blackout-tutorial/chile2a_dynawo.py
+</code></pre>
+<p>The notebook is the tutorial. The helper holds the published numbers and writes the long Dynawo input files for us. Both must be in the same folder as the <code>dynawo</code> folder.</p>
+<blockquote>
+<p><strong>You should see</strong>, when you type <code>ls</code>: <code>chile2a_dynawo.py</code>, <code>chile2a_tutorial.ipynb</code>, <code>dynawo</code>, the zip file and <code>venv</code>.</p>
+</blockquote>
+<p>If you unzip Dynawo somewhere else, change this line in the helper:</p>
+<pre><code class="language-python">DYN = os.path.join(HERE, 'dynawo', 'dynawo.sh')   # where you unpacked Dynawo
+</code></pre>
+<h2 id="stage-7-jupyterlab">Stage 7: JupyterLab</h2>
+<pre><code class="language-bash">pip install jupyterlab
+</code></pre>
+<pre><code class="language-bash">jupyter lab
+</code></pre>
+<blockquote>
+<p><strong>You should see</strong> a link that starts with <code>http://localhost:8888/lab?token=</code>.</p>
+</blockquote>
+<p>In the Ubuntu window, hold <strong>Ctrl</strong> and click the link that <code>jupyter lab</code> prints. It opens in your browser (on Windows, your Windows browser). Open <code>chile2a_tutorial.ipynb</code> and run the cells from top to bottom.</p>
+<hr />
+<h2 id="check-your-result">Check your result</h2>
+<p>The last cell prints the south island's frequency in two runs. You should see:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>actual (as it happened)</td>
+<td>reaches 47.5 Hz at 4.81 s</td>
+</tr>
+<tr>
+<td>compliant (grid code compliant)</td>
+<td>survives, lowest 48.67 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>The load flow cell shows about <strong>1,854 MW</strong> on the 500 kV double circuit (the notebook prints it as "500 kV line") and <strong>322 MW</strong> on the 220 kV path.</p>
+<p>The plot cell draws this. The red line is the run as it happened; the teal line is the run with grid code compliant settings. The black diamond is the real measurement: 47.5 Hz at 4.6 s.</p>
+<p><img alt="The notebook's plot of the south island's frequency" src="result_plot.png" /></p>
+<hr />
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wsl --install</code> reports a virtualization error</td>
+<td>Switch on hardware virtualization in the PC's BIOS, then run it again.</td>
+</tr>
+<tr>
+<td>No Ubuntu window after the restart</td>
+<td>Open <strong>Ubuntu</strong> from the Start menu.</td>
+</tr>
+<tr>
+<td>Nothing appears while you type the password</td>
+<td>That is normal. Type it and press Enter.</td>
+</tr>
+<tr>
+<td>Ctrl+V does nothing</td>
+<td>Paste with <strong>Ctrl+Shift+V</strong> or right click.</td>
+</tr>
+<tr>
+<td><code>jupyter: command not found</code>, or the notebook cannot find <code>pypowsybl</code></td>
+<td>The Python environment is off. Run <code>cd ~/chile_blackout</code>, then <code>source venv/bin/activate</code>.</td>
+</tr>
+<tr>
+<td>The notebook cannot find <code>dynawo.sh</code></td>
+<td>The notebook, the helper and the <code>dynawo</code> folder must be in the same folder. If Dynawo is somewhere else, change line 45 of the helper (Stage 6).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-time">Next time</h2>
+<p>The Python environment is off in every new Ubuntu window. To come back:</p>
+<pre><code class="language-bash">cd ~/chile_blackout
+</code></pre>
+<pre><code class="language-bash">source venv/bin/activate
+</code></pre>
+<pre><code class="language-bash">jupyter lab
+</code></pre>
+<hr />
+<h2 id="tested-on">Tested on</h2>
+<ul>
+<li>Linux (Python 3.13) and WSL2 with Ubuntu 24.04 (Python 3.12.3), with pypowsybl 1.17.0 and Dynawo 1.7.0 (Linux release). Both gave the results above.</li>
+<li>The first Windows step (<code>wsl --install</code>, then restart) was not part of our test.</li>
+<li>Dynawo also has a Windows release. Our helper uses the Linux one.</li>
+</ul>
+<h2 id="licence">Licence</h2>
+<p>The notebook and the helper are MIT licensed (see LICENSE). PowSyBl and Dynawo are open source under the Mozilla Public License 2.0. RelaySimTest is OMICRON software under OMICRON's licence terms.</p>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Every command shown in the video. Notebook and helper: MIT licence.</span>
+    <!-- TODO: replace # with your channel URL if different -->
+    <a href="https://www.youtube.com/@ni8towl" target="_blank" rel="noopener">Ni8towl on YouTube &rarr;</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var COPY_SVG='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  var CHECK_SVG='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+  var LANG={powershell:'PowerShell',bash:'bash',text:'output'};
+
+  document.querySelectorAll('main pre').forEach(function(pre){
+    var code=pre.querySelector('code');
+    if(!code) return;
+
+    // language chip + accent
+    var cls=(code.className||'').match(/language-([\w-]+)/);
+    var lang=cls?cls[1]:'';
+    if(lang){
+      pre.classList.add('lang-'+lang);
+      var chip=document.createElement('span');
+      chip.className='lang-chip';
+      chip.textContent=LANG[lang]||lang;
+      pre.appendChild(chip);
+    }
+
+    // copy button (real <button>: Tab to focus, Enter/Space to activate)
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='copy-btn';
+    btn.setAttribute('aria-label','Copy command to clipboard');
+    btn.innerHTML=COPY_SVG+'<span class="copy-label">Copy</span>';
+
+    btn.addEventListener('click',function(){
+      var text=code.textContent.replace(/\n+$/,'');
+      var done=function(){
+        btn.classList.add('copied');
+        btn.setAttribute('aria-label','Copied to clipboard');
+        btn.innerHTML=CHECK_SVG+'<span class="copy-label">Copied!</span>';
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          btn.setAttribute('aria-label','Copy command to clipboard');
+          btn.innerHTML=COPY_SVG+'<span class="copy-label">Copy</span>';
+        },1600);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text,done);});
+      } else { fallback(text,done); }
+    });
+    pre.appendChild(btn);
+  });
+
+  function fallback(text,done){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand('copy');done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // mark warning callouts
+  document.querySelectorAll('main blockquote').forEach(function(bq){
+    if(bq.textContent.indexOf('⚠')>-1) bq.classList.add('warn');
+  });
+
+  // highlight the current section in the sidebar
+  var links={};
+  document.querySelectorAll('.sidebar nav a').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+  });
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.values(links).forEach(function(a){a.classList.remove('active');});
+        var a=links[e.target.id];
+        if(a){a.classList.add('active');
+          if(window.matchMedia('(min-width:901px)').matches) a.scrollIntoView({block:'nearest'});}
+      }
+    });
+  },{rootMargin:'-80px 0px -70% 0px'});
+  document.querySelectorAll('main h1[id],main h2[id],main h3[id]').forEach(function(h){obs.observe(h);});
+})();
+</script>
+</body>
+</html>
