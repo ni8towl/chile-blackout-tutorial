@@ -103,28 +103,37 @@ We run part 2 on Linux. On Windows, Linux is built in: it is called WSL. On a Li
 
 ## Stage 1: Get Ubuntu (Windows only)
 
-### 1.1 Before you start
+### 1.1 Switch on virtualization
 
-- Windows 10 version 2004 or later, or Windows 11.
-- Hardware virtualization must be switched on in the BIOS. If `wsl --install` reports a virtualization error, that is the fix.
+WSL needs hardware virtualization. Save your work, then:
 
-### 1.2 Install WSL
+1. Open **Start › Power**, hold **Shift** and click **Restart**.
+2. Choose **Troubleshoot › Advanced options › UEFI Firmware Settings › Restart**.
+3. Find **Intel Virtualization Technology** (also called Intel VT-x or Virtualization Technology) and set it to **Enabled**. On a ThinkPad it is under **Security › Virtualization**. Other makers put it elsewhere: check your model's instructions.
+4. **Save changes and exit** (F10 on many PCs) and let Windows start.
 
-Open **PowerShell as administrator** (right click PowerShell, Run as administrator), then type:
+Check it: press **Ctrl + Shift + Esc** to open **Task Manager**, then **Performance › CPU**. It should show **Virtualization: Enabled**.
+
+### 1.2 Install WSL and Ubuntu
+
+Open **PowerShell as administrator** (search for PowerShell, right click, Run as administrator), then type:
 
 ```powershell
-wsl --install
+wsl --install -d Ubuntu
 ```
 
-Restart the PC when it asks.
+Two ordinary hyphens before `install`. When it says the changes need a restart, restart the PC (or type `Restart-Computer`).
 
 ### 1.3 First start
 
-After the restart, an **Ubuntu window** opens. It asks you to choose a **user name** and a **password**. Remember the password: the next stage needs it. The password does not show while you type. That is normal.
+After the restart, Ubuntu finishes setting up (open **Ubuntu** from the Start menu if no window appears). It asks for:
 
-> **No Ubuntu window?** Open **Ubuntu** from the Start menu.
+1. A **Linux user name** (it can differ from your Windows name).
+2. A **password**, twice. Nothing shows while you type, not even dots. That is normal. Remember it: the next stage needs it.
 
-From here on, every command goes in the Ubuntu window.
+Check it works: type `uname -s`. It answers `Linux`.
+
+From here on, every command goes in the Ubuntu window. Next time, open **Ubuntu** from the Start menu (or type `wsl ~` in PowerShell).
 
 ## Stage 2: Two tools a fresh Ubuntu does not have yet
 
@@ -233,7 +242,7 @@ The plot cell draws this. The red line is the run as it happened; the teal line 
 
 | What you see | What to do |
 |---|---|
-| `wsl --install` reports a virtualization error | Switch on hardware virtualization in the PC's BIOS, then run it again. |
+| `wsl --install -d Ubuntu` reports a virtualization error | Switch on virtualization (Stage 1.1), then run it again. |
 | No Ubuntu window after the restart | Open **Ubuntu** from the Start menu. |
 | Nothing appears while you type the password | That is normal. Type it and press Enter. |
 | Ctrl+V does nothing | Paste with **Ctrl+Shift+V** or right click. |
@@ -261,7 +270,7 @@ jupyter lab
 ## Tested on
 
 - Linux (Python 3.13) and WSL2 with Ubuntu 24.04 (Python 3.12.3), with pypowsybl 1.17.0 and Dynawo 1.7.0 (Linux release). Both gave the results above.
-- The first Windows step (`wsl --install`, then restart) was not part of our test.
+- The Windows steps (virtualization, `wsl --install -d Ubuntu`, first start) were tested on a Windows laptop with an Intel processor.
 - Dynawo also has a Windows release. Our helper uses the Linux one.
 
 ## Licence

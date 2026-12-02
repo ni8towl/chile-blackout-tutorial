@@ -177,7 +177,7 @@ blockquote.see strong:first-child{color:#166534}
 <div class="layout">
   <aside class="sidebar">
     <p class="toc-title">On this page</p>
-    <nav aria-label="Table of contents"><ul><li class="lvl-2"><a href="#what-you-need">What you need</a></li><li class="lvl-1"><a href="#part-1-relaysimtest">PART 1: RelaySimTest</a></li><li class="lvl-3"><a href="#p11-download">P1.1 Download</a></li><li class="lvl-3"><a href="#p12-the-diagram-we-build">P1.2 The diagram we build</a></li><li class="lvl-3"><a href="#p13-settings-to-enter">P1.3 Settings to enter</a></li><li class="lvl-3"><a href="#p14-test-case-1-the-25-february-sequence">P1.4 Test case 1: the 25 February sequence</a></li><li class="lvl-3"><a href="#p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</a></li><li class="lvl-1"><a href="#part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</a></li><li class="lvl-2"><a href="#stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</a></li><li class="lvl-3"><a href="#11-before-you-start">1.1 Before you start</a></li><li class="lvl-3"><a href="#12-install-wsl">1.2 Install WSL</a></li><li class="lvl-3"><a href="#13-first-start">1.3 First start</a></li><li class="lvl-2"><a href="#stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</a></li><li class="lvl-2"><a href="#stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</a></li><li class="lvl-2"><a href="#stage-4-powsybl">Stage 4: PowSyBl</a></li><li class="lvl-2"><a href="#stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</a></li><li class="lvl-2"><a href="#stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</a></li><li class="lvl-2"><a href="#stage-7-jupyterlab">Stage 7: JupyterLab</a></li><li class="lvl-2"><a href="#check-your-result">Check your result</a></li><li class="lvl-2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="lvl-2"><a href="#next-time">Next time</a></li><li class="lvl-2"><a href="#tested-on">Tested on</a></li><li class="lvl-2"><a href="#licence">Licence</a></li></ul></nav>
+    <nav aria-label="Table of contents"><ul><li class="lvl-2"><a href="#what-you-need">What you need</a></li><li class="lvl-1"><a href="#part-1-relaysimtest">PART 1: RelaySimTest</a></li><li class="lvl-3"><a href="#p11-download">P1.1 Download</a></li><li class="lvl-3"><a href="#p12-the-diagram-we-build">P1.2 The diagram we build</a></li><li class="lvl-3"><a href="#p13-settings-to-enter">P1.3 Settings to enter</a></li><li class="lvl-3"><a href="#p14-test-case-1-the-25-february-sequence">P1.4 Test case 1: the 25 February sequence</a></li><li class="lvl-3"><a href="#p15-test-case-2-the-stable-swing">P1.5 Test case 2: the stable swing</a></li><li class="lvl-1"><a href="#part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</a></li><li class="lvl-2"><a href="#stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</a></li><li class="lvl-3"><a href="#11-switch-on-virtualization">1.1 Switch on virtualization</a></li><li class="lvl-3"><a href="#12-install-wsl-and-ubuntu">1.2 Install WSL and Ubuntu</a></li><li class="lvl-3"><a href="#13-first-start">1.3 First start</a></li><li class="lvl-2"><a href="#stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</a></li><li class="lvl-2"><a href="#stage-3-a-folder-and-a-python-environment">Stage 3: A folder and a Python environment</a></li><li class="lvl-2"><a href="#stage-4-powsybl">Stage 4: PowSyBl</a></li><li class="lvl-2"><a href="#stage-5-dynawo-170">Stage 5: Dynawo 1.7.0</a></li><li class="lvl-2"><a href="#stage-6-the-notebook-and-the-helper">Stage 6: The notebook and the helper</a></li><li class="lvl-2"><a href="#stage-7-jupyterlab">Stage 7: JupyterLab</a></li><li class="lvl-2"><a href="#check-your-result">Check your result</a></li><li class="lvl-2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="lvl-2"><a href="#next-time">Next time</a></li><li class="lvl-2"><a href="#tested-on">Tested on</a></li><li class="lvl-2"><a href="#licence">Licence</a></li></ul></nav>
   </aside>
   <main class="content">
 
@@ -376,22 +376,28 @@ blockquote.see strong:first-child{color:#166534}
 <h1 id="part-2-powsybl-and-dynawo">PART 2: PowSyBl and Dynawo</h1>
 <p>We run part 2 on Linux. On Windows, Linux is built in: it is called WSL. On a Linux PC, skip Stage 1 and open a terminal.</p>
 <h2 id="stage-1-get-ubuntu-windows-only">Stage 1: Get Ubuntu (Windows only)</h2>
-<h3 id="11-before-you-start">1.1 Before you start</h3>
-<ul>
-<li>Windows 10 version 2004 or later, or Windows 11.</li>
-<li>Hardware virtualization must be switched on in the BIOS. If <code>wsl --install</code> reports a virtualization error, that is the fix.</li>
-</ul>
-<h3 id="12-install-wsl">1.2 Install WSL</h3>
-<p>Open <strong>PowerShell as administrator</strong> (right click PowerShell, Run as administrator), then type:</p>
-<pre><code class="language-powershell">wsl --install
+<h3 id="11-switch-on-virtualization">1.1 Switch on virtualization</h3>
+<p>WSL needs hardware virtualization. Save your work, then:</p>
+<ol>
+<li>Open <strong>Start › Power</strong>, hold <strong>Shift</strong> and click <strong>Restart</strong>.</li>
+<li>Choose <strong>Troubleshoot › Advanced options › UEFI Firmware Settings › Restart</strong>.</li>
+<li>Find <strong>Intel Virtualization Technology</strong> (also called Intel VT-x or Virtualization Technology) and set it to <strong>Enabled</strong>. On a ThinkPad it is under <strong>Security › Virtualization</strong>. Other makers put it elsewhere: check your model's instructions.</li>
+<li><strong>Save changes and exit</strong> (F10 on many PCs) and let Windows start.</li>
+</ol>
+<p>Check it: press <strong>Ctrl + Shift + Esc</strong> to open <strong>Task Manager</strong>, then <strong>Performance › CPU</strong>. It should show <strong>Virtualization: Enabled</strong>.</p>
+<h3 id="12-install-wsl-and-ubuntu">1.2 Install WSL and Ubuntu</h3>
+<p>Open <strong>PowerShell as administrator</strong> (search for PowerShell, right click, Run as administrator), then type:</p>
+<pre><code class="language-powershell">wsl --install -d Ubuntu
 </code></pre>
-<p>Restart the PC when it asks.</p>
+<p>Two ordinary hyphens before <code>install</code>. When it says the changes need a restart, restart the PC (or type <code>Restart-Computer</code>).</p>
 <h3 id="13-first-start">1.3 First start</h3>
-<p>After the restart, an <strong>Ubuntu window</strong> opens. It asks you to choose a <strong>user name</strong> and a <strong>password</strong>. Remember the password: the next stage needs it. The password does not show while you type. That is normal.</p>
-<blockquote>
-<p><strong>No Ubuntu window?</strong> Open <strong>Ubuntu</strong> from the Start menu.</p>
-</blockquote>
-<p>From here on, every command goes in the Ubuntu window.</p>
+<p>After the restart, Ubuntu finishes setting up (open <strong>Ubuntu</strong> from the Start menu if no window appears). It asks for:</p>
+<ol>
+<li>A <strong>Linux user name</strong> (it can differ from your Windows name).</li>
+<li>A <strong>password</strong>, twice. Nothing shows while you type, not even dots. That is normal. Remember it: the next stage needs it.</li>
+</ol>
+<p>Check it works: type <code>uname -s</code>. It answers <code>Linux</code>.</p>
+<p>From here on, every command goes in the Ubuntu window. Next time, open <strong>Ubuntu</strong> from the Start menu (or type <code>wsl ~</code> in PowerShell).</p>
 <h2 id="stage-2-two-tools-a-fresh-ubuntu-does-not-have-yet">Stage 2: Two tools a fresh Ubuntu does not have yet</h2>
 <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y python3-venv unzip
 </code></pre>
@@ -481,8 +487,8 @@ blockquote.see strong:first-child{color:#166534}
 </thead>
 <tbody>
 <tr>
-<td><code>wsl --install</code> reports a virtualization error</td>
-<td>Switch on hardware virtualization in the PC's BIOS, then run it again.</td>
+<td><code>wsl --install -d Ubuntu</code> reports a virtualization error</td>
+<td>Switch on virtualization (Stage 1.1), then run it again.</td>
 </tr>
 <tr>
 <td>No Ubuntu window after the restart</td>
@@ -518,7 +524,7 @@ blockquote.see strong:first-child{color:#166534}
 <h2 id="tested-on">Tested on</h2>
 <ul>
 <li>Linux (Python 3.13) and WSL2 with Ubuntu 24.04 (Python 3.12.3), with pypowsybl 1.17.0 and Dynawo 1.7.0 (Linux release). Both gave the results above.</li>
-<li>The first Windows step (<code>wsl --install</code>, then restart) was not part of our test.</li>
+<li>The Windows steps (virtualization, <code>wsl --install -d Ubuntu</code>, first start) were tested on a Windows laptop with an Intel processor.</li>
 <li>Dynawo also has a Windows release. Our helper uses the Linux one.</li>
 </ul>
 <h2 id="licence">Licence</h2>
